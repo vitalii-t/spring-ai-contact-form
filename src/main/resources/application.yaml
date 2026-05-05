@@ -1,3 +1,34 @@
 spring:
   application:
     name: spring-ai-contact-form
+  ai:
+    model:
+      chat: anthropic
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      chat:
+        options:
+          model: ${CONTACT_AI_MODEL:claude-3-5-sonnet-latest}
+          temperature: 0.1
+          max-tokens: 250
+  thymeleaf:
+    cache: false
+
+server:
+  error:
+    whitelabel:
+      enabled: false
+
+contact:
+  routing:
+    sales: ${ROUTE_SALES_EMAIL:sales@example.com}
+    support: ${ROUTE_SUPPORT_EMAIL:support@example.com}
+    partnership: ${ROUTE_PARTNERSHIP_EMAIL:partnerships@example.com}
+    other: ${ROUTE_DEFAULT_EMAIL:info@example.com}
+
+mailtrap:
+  token: ${MAILTRAP_API_TOKEN:}
+  sender-email: ${MAIL_FROM_ADDRESS:hello@example.com}
+  sender-name: ${MAIL_FROM_NAME:Contact Form}
+  sandbox: ${MAILTRAP_SANDBOX:false}
+  inbox-id: ${MAILTRAP_INBOX_ID:}

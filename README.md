@@ -1,6 +1,6 @@
 # Spring AI Contact Form
 
-Spring Boot 3.4 application with a contact form at `/contact`, Anthropic-based classification, smart team routing, and Mailtrap email delivery.
+Spring Boot 3.4 application with a contact form at `/contact`, Anthropic-based classification, smart team routing, and Mailtrap email api.
 
 ## Features
 
