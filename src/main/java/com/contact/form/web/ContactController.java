@@ -19,6 +19,11 @@ public class ContactController {
         this.submissionService = submissionService;
     }
 
+    @GetMapping("/")
+    public String root() {
+        return "redirect:/contact";
+    }
+
     @GetMapping("/contact")
     public String showForm(Model model) {
         if (!model.containsAttribute("contactForm")) {

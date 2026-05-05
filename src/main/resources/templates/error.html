@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Available</title>
+    <style>
+        :root {
+            --paper: #f8f6ef;
+            --ink: #14213d;
+            --accent: #d97706;
+            --line: #d5d1c4;
+            --card: #fffdf7;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(217,119,6,0.18), transparent 30%),
+                linear-gradient(135deg, #efe7d0 0%, var(--paper) 45%, #f3efe2 100%);
+        }
+
+        .card {
+            max-width: 620px;
+            width: 100%;
+            background: var(--card);
+            border: 1px solid rgba(20,33,61,0.08);
+            border-radius: 24px;
+            box-shadow: 0 24px 70px rgba(20,33,61,0.12);
+            padding: 32px;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-bottom: 14px;
+            padding: 6px 10px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--accent);
+            background: #fff7e7;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 0.95;
+        }
+
+        p {
+            margin: 0 0 10px;
+            line-height: 1.6;
+            font-size: 1.02rem;
+        }
+
+        .meta {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 22px;
+            text-decoration: none;
+            color: white;
+            background: var(--ink);
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+<section class="card">
+    <div class="badge">Something went off route</div>
+    <h1 th:text="${status == 404} ? 'That page does not exist.' : 'Something went wrong.'">Something went wrong.</h1>
+    <p th:if="${status == 404}">
+        The address you opened is not part of this app. The contact form lives at <strong>/contact</strong>.
+    </p>
+    <p th:unless="${status == 404}">
+        The request could not be completed. You can return to the contact form and try again.
+    </p>
+    <div class="meta" th:if="${status}">
+        Status:
+        <span th:text="${status}">500</span>
+        <span th:if="${error}" th:text="' - ' + ${error}"> - Error</span>
+    </div>
+    <a th:href="@{/contact}">Go to Contact Form</a>
+</section>
+</body>
+</html>
