@@ -1,6 +1,6 @@
 # Spring AI Contact Form
 
-Spring Boot 3.4 application with a contact form at `/contact`, Anthropic-based classification, smart team routing, and Mailtrap email api.
+Spring Boot 3.4 application with a contact form at `/contact`, Anthropic-based classification, smart team routing, and the Mailtrap email API.
 
 ## Features
 
@@ -27,6 +27,16 @@ Spring Boot 3.4 application with a contact form at `/contact`, Anthropic-based c
 ```powershell
 $env:ANTHROPIC_API_KEY="ant-api-key"
 $env:MAILTRAP_API_TOKEN="mailtrap-token"
+```
+
+```bash
+export ANTHROPIC_API_KEY="ant-api-key"
+export MAILTRAP_API_TOKEN="mailtrap-token"
+```
+
+2. Optional: override the defaults used for sender identity, routing, AI model, or local port.
+
+```powershell
 $env:MAIL_FROM_ADDRESS="hello@yourdomain.com"
 $env:MAIL_FROM_NAME="Acme Contact Desk"
 
@@ -34,19 +44,47 @@ $env:ROUTE_SALES_EMAIL="sales@yourdomain.com"
 $env:ROUTE_SUPPORT_EMAIL="support@yourdomain.com"
 $env:ROUTE_PARTNERSHIP_EMAIL="partnerships@yourdomain.com"
 $env:ROUTE_DEFAULT_EMAIL="info@yourdomain.com"
+
+$env:CONTACT_AI_MODEL="claude-3-5-sonnet-latest"
+$env:SERVER_PORT="8080"
 ```
 
-2. Optional: switch Mailtrap to sandbox inbox delivery instead of production sending.
+```bash
+export MAIL_FROM_ADDRESS="hello@yourdomain.com"
+export MAIL_FROM_NAME="Acme Contact Desk"
+
+export ROUTE_SALES_EMAIL="sales@yourdomain.com"
+export ROUTE_SUPPORT_EMAIL="support@yourdomain.com"
+export ROUTE_PARTNERSHIP_EMAIL="partnerships@yourdomain.com"
+export ROUTE_DEFAULT_EMAIL="info@yourdomain.com"
+
+export CONTACT_AI_MODEL="claude-3-5-sonnet-latest"
+export SERVER_PORT="8080"
+```
+
+Default values when these are not set:
+
+- `MAIL_FROM_ADDRESS=hello@example.com`
+- `MAIL_FROM_NAME=Contact Form`
+- `ROUTE_SALES_EMAIL=sales@example.com`
+- `ROUTE_SUPPORT_EMAIL=support@example.com`
+- `ROUTE_PARTNERSHIP_EMAIL=partnerships@example.com`
+- `ROUTE_DEFAULT_EMAIL=info@example.com`
+- `CONTACT_AI_MODEL=claude-3-5-sonnet-latest`
+- `SERVER_PORT=8080`
+
+3. Optional: switch Mailtrap to sandbox inbox delivery instead of production sending.
+
+`MAILTRAP_INBOX_ID` should be set when `MAILTRAP_SANDBOX=true`.
 
 ```powershell
 $env:MAILTRAP_SANDBOX="true"
 $env:MAILTRAP_INBOX_ID="1234567"
 ```
 
-3. Optional: override the Anthropic model alias.
-
-```powershell
-$env:CONTACT_AI_MODEL="claude-3-5-sonnet-latest"
+```bash
+export MAILTRAP_SANDBOX="true"
+export MAILTRAP_INBOX_ID="1234567"
 ```
 
 4. Start the app.
@@ -55,7 +93,11 @@ $env:CONTACT_AI_MODEL="claude-3-5-sonnet-latest"
 .\gradlew.bat bootRun
 ```
 
-5. Open `http://localhost:8080/contact`.
+```bash
+./gradlew bootRun
+```
+
+5. Open `http://localhost:8080/contact`, or use `http://localhost:$SERVER_PORT/contact` if you changed the port.
 
 ## Usage Notes
 
@@ -88,6 +130,10 @@ Run the minimal integration tests with:
 
 ```powershell
 .\gradlew.bat test
+```
+
+```bash
+./gradlew test
 ```
 
 The test suite covers two real submission paths:
